@@ -25,7 +25,7 @@ public:
 	// two grab it there, and then build the GS thread a context that shares
 	// its objects -- see GLLibretro.
 	static HGLRC CaptureCurrentContext();
-	static std::unique_ptr<GLContext> CreateShared(const WindowInfo& wi, HGLRC share_context,
+	static std::unique_ptr<GLContext> CreateShared(const WindowInfo& wi, HDC share_dc, HGLRC share_context,
 		std::span<const Version> versions_to_try, Error* error);
 
 	void* GetProcAddress(const char* name) override;
@@ -50,7 +50,7 @@ private:
 	void ReleaseDC();
 	bool CreatePBuffer(Error* error);
 	bool CreateAnyContext(HGLRC share_context, bool make_current, Error* error);
-	bool CreateVersionContext(const Version& version, HGLRC share_context, bool make_current, Error* error);
+	bool CreateVersionContext(const Version& version, HDC create_dc, HGLRC share_context, bool make_current, Error* error);
 
 	HDC m_dc = {};
 	HGLRC m_rc = {};

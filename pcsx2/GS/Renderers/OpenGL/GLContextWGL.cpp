@@ -93,7 +93,7 @@ bool GLContextWGL::Initialize(std::span<const Version> versions_to_try, Error* e
 
 	for (const Version& cv : versions_to_try)
 	{
-		if (CreateVersionContext(cv, nullptr, true, error))
+		if (CreateVersionContext(cv, m_dc, nullptr, true, error))
 		{
 			m_version = cv;
 			return true;
@@ -205,13 +205,14 @@ HGLRC GLContextWGL::CaptureCurrentContext()
 	return context;
 }
 
-std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HGLRC share_context,
+std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HDC share_dc, HGLRC share_context,
 	std::span<const Version> versions_to_try, Error* error)
 {
 	std::unique_ptr<GLContextWGL> context = std::make_unique<GLContextWGL>(wi);
 
-	// Nothing is presented through this context, so it renders into a pbuffer
-	// rather than a window -- WGL has no surfaceless contexts.
+	// WGL_ARB_create_context can reject sharing across different device
+	// contexts even with identical pixel formats. Create on the frontend's
+	// DC but bind only to the GS thread's own offscreen drawable.
 	if (!context->CreatePBuffer(error))
 		return nullptr;
 
@@ -221,7 +222,7 @@ std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HGLR
 	for (const Version& cv : versions_to_try)
 	{
 		Error attempt;
-		if (context->CreateVersionContext(cv, share_context, true, &attempt))
+		if (context->CreateVersionContext(cv, share_dc, share_context, true, &attempt))
 		{
 			// CreateVersionContext only makes a context current when it
 			// replaces one, and this is the first: without this, GLAD was
@@ -262,7 +263,7 @@ std::unique_ptr<GLContext> GLContextWGL::CreateSharedContext(const WindowInfo& w
 			return nullptr;
 	}
 
-	if (!context->CreateVersionContext(m_version, m_rc, false, error))
+	if (!context->CreateVersionContext(m_version, m_dc, m_rc, false, error))
 		return nullptr;
 
 	context->m_version = m_version;
@@ -498,7 +499,7 @@ bool GLContextWGL::CreateAnyContext(HGLRC share_context, bool make_current, Erro
 	return true;
 }
 
-bool GLContextWGL::CreateVersionContext(const Version& version, HGLRC share_context, bool make_current,
+bool GLContextWGL::CreateVersionContext(const Version& version, HDC create_dc, HGLRC share_context, bool make_current,
 	Error* error)
 {
 	// we need create context attribs
@@ -525,7 +526,7 @@ bool GLContextWGL::CreateVersionContext(const Version& version, HGLRC share_cont
 		0};
 
 	SetLastError(ERROR_SUCCESS);
-	HGLRC new_rc = wglCreateContextAttribsARB(m_dc, share_context, attribs);
+	HGLRC new_rc = wglCreateContextAttribsARB(create_dc, share_context, attribs);
 	if (!new_rc)
 	{
 		const DWORD code = GetLastError();

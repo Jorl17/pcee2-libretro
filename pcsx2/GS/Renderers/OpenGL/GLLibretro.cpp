@@ -50,9 +50,11 @@ namespace GLLibretro
 
 #if defined(_WIN32)
 		void* const rc = GLContextWGL::CaptureCurrentContext();
-		if (rc)
+		HDC const dc = wglGetCurrentDC();
+		if (rc && dc)
 		{
 			s_backend = Backend::WGL;
+			s_display = dc;
 			s_share_context = rc;
 			Console.WriteLn("GL: Captured the frontend's WGL context.");
 			return true;
@@ -130,7 +132,7 @@ namespace GLLibretro
 #if defined(_WIN32)
 			case Backend::WGL:
 				return GLContextWGL::CreateShared(
-					wi, static_cast<HGLRC>(s_share_context), versions_to_try, error);
+					wi, static_cast<HDC>(s_display), static_cast<HGLRC>(s_share_context), versions_to_try, error);
 #else
 			case Backend::EGL:
 				return GLContextEGL::CreateShared(wi, s_display, s_share_context, versions_to_try, error);
