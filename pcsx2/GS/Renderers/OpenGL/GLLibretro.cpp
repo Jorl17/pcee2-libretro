@@ -49,12 +49,19 @@ namespace GLLibretro
 		ReleaseFrontendContext();
 
 #if defined(_WIN32)
-		void* const rc = GLContextWGL::CaptureCurrentContext();
-		if (rc)
+		HGLRC const rc = GLContextWGL::CaptureCurrentContext();
+		HDC const dc = wglGetCurrentDC();
+		if (rc && dc)
 		{
+			// The frontend can be waiting for a state load with rc still current.
+			// Give the GS thread a share source that is never current on any thread.
+			HGLRC const share = GLContextWGL::CreateFrontendShareContext(dc, rc, error);
+			if (!share)
+				return false;
+
 			s_backend = Backend::WGL;
-			s_share_context = rc;
-			Console.WriteLn("GL: Captured the frontend's WGL context.");
+			s_share_context = share;
+			Console.WriteLn("GL: Prepared an idle WGL share context on the frontend thread.");
 			return true;
 		}
 #else
@@ -93,6 +100,10 @@ namespace GLLibretro
 
 	void ReleaseFrontendContext()
 	{
+#if defined(_WIN32)
+		if (s_backend == Backend::WGL && s_share_context)
+			wglDeleteContext(static_cast<HGLRC>(s_share_context));
+#endif
 		s_backend = Backend::None;
 		s_display = nullptr;
 		s_share_context = nullptr;
