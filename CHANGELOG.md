@@ -4,6 +4,8 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- On macOS, the core can allocate emulated RAM and mirrored graphics memory in a frontend running under App Sandbox.
+
 - Windows OpenGL games now set up sharing on the frontend thread before starting the renderer. This avoids asking the driver to share directly from a context that another thread still has current while loading a save state.
 - If a game fails to start while the frontend is taking a save state, the snapshot request returns failure instead of leaving the frontend stuck on the loading screen.
 - On Windows, the log now includes the frontend and pbuffer pixel formats and the error for each requested OpenGL version if the graphics thread cannot create a shared context.
