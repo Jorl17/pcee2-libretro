@@ -446,6 +446,8 @@ struct retro_core_option_v2_definition option_defs_ar[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_AR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_AR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -937,6 +939,8 @@ struct retro_core_option_v2_definition option_defs_ast[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_AST, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_AST, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -1428,6 +1432,8 @@ struct retro_core_option_v2_definition option_defs_be[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_BE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_BE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -1919,6 +1925,8 @@ struct retro_core_option_v2_definition option_defs_bg[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_BG, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_BG, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -2410,6 +2418,8 @@ struct retro_core_option_v2_definition option_defs_ca[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -2901,6 +2911,8 @@ struct retro_core_option_v2_definition option_defs_chs[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CHS, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CHS, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -3392,6 +3404,8 @@ struct retro_core_option_v2_definition option_defs_cht[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CHT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CHT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -3883,6 +3897,8 @@ struct retro_core_option_v2_definition option_defs_cs[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CS, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CS, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -4374,6 +4390,8 @@ struct retro_core_option_v2_definition option_defs_cy[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_CY, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_CY, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -4865,6 +4883,8 @@ struct retro_core_option_v2_definition option_defs_da[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_DA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_DA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -5356,6 +5376,8 @@ struct retro_core_option_v2_definition option_defs_de[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_DE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_DE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -5847,6 +5869,8 @@ struct retro_core_option_v2_definition option_defs_el[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -6338,6 +6362,8 @@ struct retro_core_option_v2_definition option_defs_en[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EN, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EN, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -6829,6 +6855,8 @@ struct retro_core_option_v2_definition option_defs_eo[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_EO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_EO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -7320,6 +7348,8 @@ struct retro_core_option_v2_definition option_defs_es[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_ES, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_ES, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -7811,6 +7841,8 @@ struct retro_core_option_v2_definition option_defs_fa[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -8302,6 +8334,8 @@ struct retro_core_option_v2_definition option_defs_fi[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FI, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FI, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -8793,6 +8827,8 @@ struct retro_core_option_v2_definition option_defs_fr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_FR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_FR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -9284,6 +9320,8 @@ struct retro_core_option_v2_definition option_defs_ga[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_GA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_GA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -9775,6 +9813,8 @@ struct retro_core_option_v2_definition option_defs_gl[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_GL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_GL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -10266,6 +10306,8 @@ struct retro_core_option_v2_definition option_defs_he[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HE, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HE, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -10757,6 +10799,8 @@ struct retro_core_option_v2_definition option_defs_hr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -11248,6 +11292,8 @@ struct retro_core_option_v2_definition option_defs_hu[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_HU, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_HU, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -11739,6 +11785,8 @@ struct retro_core_option_v2_definition option_defs_id[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_ID, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_ID, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -12230,6 +12278,8 @@ struct retro_core_option_v2_definition option_defs_it[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_IT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_IT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -12721,6 +12771,8 @@ struct retro_core_option_v2_definition option_defs_ja[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_JA, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_JA, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -13212,6 +13264,8 @@ struct retro_core_option_v2_definition option_defs_ko[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_KO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_KO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -13703,6 +13757,8 @@ struct retro_core_option_v2_definition option_defs_nl[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_NL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_NL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -14194,6 +14250,8 @@ struct retro_core_option_v2_definition option_defs_no[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_NO, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_NO, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -14685,6 +14743,8 @@ struct retro_core_option_v2_definition option_defs_or[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_OR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_OR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -15176,6 +15236,8 @@ struct retro_core_option_v2_definition option_defs_pl[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -15667,6 +15729,8 @@ struct retro_core_option_v2_definition option_defs_pt_br[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PT_BR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_BR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -16158,6 +16222,8 @@ struct retro_core_option_v2_definition option_defs_pt_pt[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_PT_PT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_PT_PT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -16649,6 +16715,8 @@ struct retro_core_option_v2_definition option_defs_ru[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_RU, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_RU, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -17140,6 +17208,8 @@ struct retro_core_option_v2_definition option_defs_sk[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SK, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SK, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -17631,6 +17701,8 @@ struct retro_core_option_v2_definition option_defs_sr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -18122,6 +18194,8 @@ struct retro_core_option_v2_definition option_defs_sv[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_SV, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_SV, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -18613,6 +18687,8 @@ struct retro_core_option_v2_definition option_defs_th[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TH, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TH, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -19104,6 +19180,8 @@ struct retro_core_option_v2_definition option_defs_tr[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TR, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TR, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -19595,6 +19673,8 @@ struct retro_core_option_v2_definition option_defs_tt[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_TT, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_TT, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -20086,6 +20166,8 @@ struct retro_core_option_v2_definition option_defs_uk[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_UK, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_UK, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -20577,6 +20659,8 @@ struct retro_core_option_v2_definition option_defs_val[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_VAL, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_VAL, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},
@@ -21068,6 +21152,8 @@ struct retro_core_option_v2_definition option_defs_vn[] = {
 			{NULL, NULL}},
 		"0"},
 	// patches
+	{"pcsx2_texture_replacements", NULL, NULL, NULL, NULL, "graphics",
+		{{"auto", NULL}, {"disabled", NULL}, {"system", NULL}, {"content", NULL}, {NULL, NULL}}, "auto"},
 	{"pcsx2_widescreen_patches", PCSX2_WIDESCREEN_PATCHES_LABEL_VN, NULL,
 		PCSX2_WIDESCREEN_PATCHES_INFO_0_VN, NULL,
 		"patches", {{"disabled", NULL}, {"enabled", NULL}, {NULL, NULL}}, "disabled"},

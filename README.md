@@ -65,6 +65,17 @@ This mode requires a desktop OpenGL 3.2 core context and does not draw the
 software lightgun crosshair. For other video drivers choose the regular
 **Metal** option, which sends the frontend pixels in system memory.
 
+### Texture replacement packs
+
+Select **Texture Replacements** under Graphics and restart the game.
+**System** reads from `system/pcsx2/textures`. **Next to content** reads from
+`textures` in the same folder as the disc image or playlist. In either
+folder put `SERIAL.zip` with its `replacements/` entries, or use
+`SERIAL/replacements/` for loose textures. Replace `SERIAL` with the disc
+serial. The core leaves texture dumps in the system folder. **Default**
+keeps the existing PCSX2.ini settings, including the default of no
+replacements without a configuration file.
+
 ## Download
 
 Through RetroArch: **Online Updater → Core Downloader → PCEE2**. The libretro
