@@ -199,7 +199,10 @@ bool GLContextWGL::SetSwapInterval(s32 interval)
 
 HGLRC GLContextWGL::CaptureCurrentContext()
 {
-	return wglGetCurrentContext();
+	const HGLRC context = wglGetCurrentContext();
+	if (context)
+		Console.WriteLnFmt("WGL: Frontend pixel format {}.", GetPixelFormat(wglGetCurrentDC()));
+	return context;
 }
 
 std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HGLRC share_context,
@@ -214,9 +217,11 @@ std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HGLR
 
 	// Made current on the calling thread, which is the GS thread that renders
 	// through it -- and the thread GLAD is loaded on, right after this returns.
+	std::string failures;
 	for (const Version& cv : versions_to_try)
 	{
-		if (context->CreateVersionContext(cv, share_context, true, error))
+		Error attempt;
+		if (context->CreateVersionContext(cv, share_context, true, &attempt))
 		{
 			// CreateVersionContext only makes a context current when it
 			// replaces one, and this is the first: without this, GLAD was
@@ -232,9 +237,14 @@ std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HGLR
 			context->m_version = cv;
 			return context;
 		}
+
+		// A rejected high version is normal when a lower one succeeds.
+		// Report the individual attempts only if none of them worked.
+		failures += fmt::format(" [{}.{}: {}]", cv.major_version, cv.minor_version, attempt.GetDescription());
 	}
 
-	Error::SetStringView(error, "Failed to create any shared WGL context version");
+	Error::SetStringFmt(error, "Failed to create a shared WGL context (pbuffer pixel format {}).{}",
+		GetPixelFormat(context->m_dc), failures);
 	return nullptr;
 }
 
@@ -514,9 +524,17 @@ bool GLContextWGL::CreateVersionContext(const Version& version, HGLRC share_cont
 		0,
 		0};
 
+	SetLastError(ERROR_SUCCESS);
 	HGLRC new_rc = wglCreateContextAttribsARB(m_dc, share_context, attribs);
 	if (!new_rc)
+	{
+		const DWORD code = GetLastError();
+		if (code != ERROR_SUCCESS)
+			Error::SetWin32(error, "wglCreateContextAttribsARB failed: ", code);
+		else
+			Error::SetStringView(error, "wglCreateContextAttribsARB failed without a driver error code");
 		return false;
+	}
 
 	// destroy and swap contexts
 	if (m_rc)
