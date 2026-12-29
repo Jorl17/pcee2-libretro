@@ -205,6 +205,27 @@ HGLRC GLContextWGL::CaptureCurrentContext()
 	return context;
 }
 
+HGLRC GLContextWGL::CreateFrontendShareContext(HDC dc, HGLRC frontend, Error* error)
+{
+	// GLAD's WGL dispatch is initialized later on the GS thread. Resolve
+	// this entry point against the current frontend driver without rebinding it.
+	const auto create = reinterpret_cast<PFNWGLCREATECONTEXTATTRIBSARBPROC>(
+		GetProcAddressCallback("wglCreateContextAttribsARB"));
+	if (!create)
+	{
+		Error::SetStringView(error, "Missing wglCreateContextAttribsARB on the frontend thread");
+		return nullptr;
+	}
+
+	// Match the minimum desktop GL profile requested from the frontend.
+	const int attributes[] = {WGL_CONTEXT_PROFILE_MASK_ARB, WGL_CONTEXT_CORE_PROFILE_BIT_ARB,
+		WGL_CONTEXT_MAJOR_VERSION_ARB, 3, WGL_CONTEXT_MINOR_VERSION_ARB, 3, 0};
+	HGLRC const context = create(dc, frontend, attributes);
+	if (!context)
+		Error::SetWin32(error, "Creating the frontend WGL share context failed: ", GetLastError());
+	return context;
+}
+
 std::unique_ptr<GLContext> GLContextWGL::CreateShared(const WindowInfo& wi, HDC share_dc, HGLRC share_context,
 	std::span<const Version> versions_to_try, Error* error)
 {

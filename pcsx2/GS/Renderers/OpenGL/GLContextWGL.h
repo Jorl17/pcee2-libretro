@@ -21,10 +21,11 @@ public:
 	static std::unique_ptr<GLContext> Create(const WindowInfo& wi, std::span<const Version> versions_to_try, Error* error);
 
 	// Libretro: the frontend's GL context is only visible to the core from
-	// inside its context_reset callback, on the frontend's own thread. These
-	// two grab it there, and then build the GS thread a context that shares
-	// its objects -- see GLLibretro.
+	// inside its context_reset callback, on the frontend's own thread. The GS
+	// thread joins the same share group through an idle context owned by
+	// GLLibretro, never through the frontend's live context.
 	static HGLRC CaptureCurrentContext();
+	static HGLRC CreateFrontendShareContext(HDC dc, HGLRC frontend, Error* error);
 	static std::unique_ptr<GLContext> CreateShared(const WindowInfo& wi, HDC share_dc, HGLRC share_context,
 		std::span<const Version> versions_to_try, Error* error);
 
