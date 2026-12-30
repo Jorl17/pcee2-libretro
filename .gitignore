@@ -130,3 +130,6 @@ CMakeSettings.json
 /deps/
 /deps-src/
 /build-libretro/
+
+/work/
+/scripts/__pycache__/

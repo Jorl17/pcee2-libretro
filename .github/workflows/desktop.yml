@@ -1,0 +1,113 @@
+name: Desktop cores
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a core release without changing the latest app release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [macos-arm64, windows-x86_64]
+    timeout-minutes: 120
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+      - name: Install build tools
+        run: |
+          test "$(uname -m)" = arm64
+          brew install cmake ninja pkgconf
+      - name: Install MinGW
+        if: matrix.target == 'windows-x86_64'
+        run: brew install mingw-w64
+      - name: Check Metal tools
+        if: matrix.target == 'macos-arm64'
+        run: |
+          if ! xcrun metal --version; then
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+          xcrun --find metallib
+      - name: Build and verify the core
+        run: uv run --no-project --python 3.13 python scripts/build_pcee2.py --target "$TARGET" --cache "work/core-cache/$TARGET"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: core-${{ matrix.target }}
+          path: work/core-cache/
+          if-no-files-found: error
+          retention-days: 1
+
+  package:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.package.outputs.tag }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: core-*
+          path: work/core-cache
+          merge-multiple: true
+      - name: Prepare pinned sources and verification tools
+        run: |
+          brew install mingw-w64
+          uv run --no-project --python 3.13 python scripts/pcee2_sources.py --fetch
+      - name: Check both cores and collect sources
+        id: package
+        run: |
+          uv run --no-project --python 3.13 python scripts/pack_pcee2.py --pin
+          tag=$(uv run --no-project --python 3.13 python scripts/pack_pcee2.py --check)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          cd work/core-releases
+          shasum -a 256 *.zip *.tar.gz patched-cores.json > SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ steps.package.outputs.tag }}
+          path: work/core-releases/
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    needs: package
+    if: inputs.publish && github.ref == 'refs/heads/desktop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ${{ needs.package.outputs.tag }}
+      - name: Publish the verified core and matching sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.package.outputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^pcee2-[0-9a-f]{16}$ ]]
+          sha256sum --check SHA256SUMS
+          test "$(jq -er .pcee2.tag patched-cores.json)" = "$TAG"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "PCEE2 for Windows x64 and Apple silicon (${TAG#pcee2-})" \
+            --notes "The builder downloads the core for the selected platform. Each ZIP includes the library and its notices. The source archive includes the game patches and static dependencies. [Build instructions](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/scripts/README.md)." \
+            pcee2-macos-arm64.zip pcee2-windows-x86_64.zip pcee2-source.tar.gz patched-cores.json SHA256SUMS

@@ -1,6 +1,6 @@
 # PCEE2 — PCSX2 libretro core
 
-![Libretro Core Builds](https://img.shields.io/github/actions/workflow/status/WizzardSK/pcee2-libretro/libretro_builds.yml?branch=libretro&label=core%20builds)
+[Download for Windows x64 or Apple silicon](https://github.com/Jorl17/pcee2-libretro/releases) · [Build instructions](scripts/README.md) · [Upstream](https://github.com/WizzardSK/pcee2-libretro)
 
 A [libretro](https://www.libretro.com/) core frontend for the current PCSX2
 codebase, letting RetroArch (and other libretro frontends) run PS2 games with

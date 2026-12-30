@@ -4,6 +4,8 @@ What changed in the libretro core of this fork, newest first. Changes that come 
 
 ## December 2026
 
+- Windows x64 and Apple silicon builds are available together in each desktop release, with their licence notices and source code.
+
 - On macOS, the core can allocate emulated RAM and mirrored graphics memory in a frontend running under App Sandbox.
 
 - Windows OpenGL games now set up sharing on the frontend thread before starting the renderer. This avoids asking the driver to share directly from a context that another thread still has current while loading a save state.
