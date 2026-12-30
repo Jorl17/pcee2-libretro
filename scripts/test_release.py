@@ -1,5 +1,6 @@
 """Check both desktop licence lists and archive completeness with local dependencies."""
 import argparse
+import os
 import tarfile
 import tempfile
 from pathlib import Path
@@ -33,4 +34,6 @@ if __name__ == "__main__":
         for dep, _ in recipe.library_sources(target, libraries):
             assert dep.revision in text
     with tempfile.TemporaryDirectory() as folder:
+        # Only the local, pinned FreeType checkout supplies this fixture.
+        os.environ["GIT_ALLOW_PROTOCOL"] = "file"
         check_source_archive(libraries, Path(folder))

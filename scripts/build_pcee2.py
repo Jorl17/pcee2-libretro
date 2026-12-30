@@ -193,13 +193,14 @@ def notices(source: Path, libraries: Path, target: str) -> str:
     """Collect PCEE2, PCSX2 and static library notices for the game's licence index."""
     revision = output("git", "-C", source, "rev-parse", "HEAD")
     tree = output("git", "-C", source, "rev-parse", "HEAD^{tree}")
+    patches = output("git", "-C", source, "config", "-f", ".gitmodules", f"submodule.{GAME_PATCHES}.url")
     patch_rev = output("git", "-C", source / GAME_PATCHES, "rev-parse", "HEAD")
     upstream = PlainText()
     upstream.feed((source / "THIRD_PARTY_LICENSES.html").read_text(encoding="utf-8"))
     upstream.close()
     parts = [
         f"PCEE2 for {target}\n{REPOSITORY} at {revision}\n"
-        f"Source tree {tree}\nGame patches from {PATCH_REPOSITORY} at {patch_rev}\n"
+        f"Source tree {tree}\nGame patches from {patches} at {patch_rev}\n"
         "This software is based in part on the work of the Independent JPEG Group.",
         (source / "COPYING.GPLv3").read_text(encoding="utf-8"),
         "This software is based in part on the work of the FreeType Team (https://freetype.org/).",
