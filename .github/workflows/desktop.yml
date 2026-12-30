@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish a core release without changing the latest app release
+        description: Publish both cores and their source archive
         type: boolean
         default: false
 
@@ -18,12 +18,16 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ matrix.runner }}
     name: Build ${{ matrix.target }}
     strategy:
       fail-fast: false
       matrix:
-        target: [macos-arm64, windows-x86_64]
+        include:
+          - target: macos-arm64
+            runner: macos-26
+          - target: windows-x86_64
+            runner: macos-15-intel
     timeout-minutes: 120
     env:
       TARGET: ${{ matrix.target }}
@@ -36,7 +40,6 @@ jobs:
           enable-cache: false
       - name: Install build tools
         run: |
-          test "$(uname -m)" = arm64
           brew install cmake ninja pkgconf
       - name: Install MinGW
         if: matrix.target == 'windows-x86_64'
@@ -44,6 +47,7 @@ jobs:
       - name: Check Metal tools
         if: matrix.target == 'macos-arm64'
         run: |
+          test "$(uname -m)" = arm64
           if ! xcrun metal --version; then
             xcodebuild -downloadComponent MetalToolchain
           fi
@@ -59,7 +63,7 @@ jobs:
 
   package:
     needs: build
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     outputs:
       tag: ${{ steps.package.outputs.tag }}
