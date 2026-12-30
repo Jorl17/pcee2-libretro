@@ -1,6 +1,11 @@
 name: Desktop cores
 
 on:
+  push:
+    branches: [desktop]
+    paths:
+      - .github/workflows/desktop.yml
+      - scripts/**
   workflow_dispatch:
     inputs:
       publish:

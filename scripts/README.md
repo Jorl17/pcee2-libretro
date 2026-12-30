@@ -16,7 +16,7 @@ Either command works on its own. The first build fetches the pinned game patches
 
 ## Publish both builds
 
-Run [Desktop cores](https://github.com/Jorl17/pcee2-libretro/actions/workflows/desktop.yml) on the desktop branch. Windows and macOS build in parallel. The packaging job verifies both builds against the same source revision and creates one artifact. Select **Publish** to attach the files to a release.
+Changes to the release scripts on the desktop branch build both targets without publishing. To start a build manually, run [Desktop cores](https://github.com/Jorl17/pcee2-libretro/actions/workflows/desktop.yml) on the desktop branch. Windows and macOS build in parallel. The packaging job verifies both builds against the same source revision and creates one artifact. Select **Publish** to attach the files to a release.
 
 To package both local builds without publishing, run
 
