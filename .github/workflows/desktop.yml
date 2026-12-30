@@ -18,16 +18,12 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-15-intel
     name: Build ${{ matrix.target }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - target: macos-arm64
-            runner: macos-26
-          - target: windows-x86_64
-            runner: macos-15-intel
+        target: [macos-arm64, windows-x86_64]
     timeout-minutes: 120
     env:
       TARGET: ${{ matrix.target }}
@@ -40,14 +36,15 @@ jobs:
           enable-cache: false
       - name: Install build tools
         run: |
-          brew install cmake ninja pkgconf
+          for tool in cmake ninja pkgconf; do
+            command -v "$tool" || brew install "$tool"
+          done
       - name: Install MinGW
         if: matrix.target == 'windows-x86_64'
         run: brew install mingw-w64
       - name: Check Metal tools
         if: matrix.target == 'macos-arm64'
         run: |
-          test "$(uname -m)" = arm64
           if ! xcrun metal --version; then
             xcodebuild -downloadComponent MetalToolchain
           fi

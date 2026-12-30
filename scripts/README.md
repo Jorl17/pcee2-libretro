@@ -4,7 +4,7 @@
 
 ## Build locally
 
-Use a clean checkout of the desktop branch on an Apple silicon Mac with Xcode, its Metal toolchain, Homebrew and uv. Run these commands from the repository root.
+Use a clean checkout of the desktop branch on a Mac with Xcode, its Metal toolchain, Homebrew and uv. Run these commands from the repository root.
 
 ```sh
 brew install cmake ninja pkgconf mingw-w64
@@ -12,7 +12,7 @@ uv run --no-project --python 3.13 python scripts/build_pcee2.py --target macos-a
 uv run --no-project --python 3.13 python scripts/build_pcee2.py --target windows-x86_64
 ```
 
-Either command works on its own. The first build fetches the pinned game patches and libraries. Each build checks the architecture, exported functions and dependencies before writing the core and notices to `work/core-cache/<target>`.
+Either command works on its own. Both Intel and Apple silicon build hosts target Apple silicon for macOS and x64 for Windows. The first build fetches the pinned game patches and libraries. Each build checks the architecture, exported functions and dependencies before writing the core and notices to `work/core-cache/<target>`.
 
 ## Publish both builds
 

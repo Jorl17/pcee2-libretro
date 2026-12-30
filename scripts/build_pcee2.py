@@ -86,6 +86,9 @@ def build_settings(target: str, prefix: Path) -> tuple[dict[str, str], list[str]
     if target == "macos-arm64":
         env["MACOSX_DEPLOYMENT_TARGET"] = "11.0"
         common.extend(["-DCMAKE_OSX_ARCHITECTURES=arm64", "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"])
+        # PCSX2 chooses its recompiler from the host CPU unless CMake is cross-compiling.
+        if os.uname().machine != "arm64":
+            common.extend(["-DCMAKE_SYSTEM_NAME=Darwin", "-DCMAKE_SYSTEM_PROCESSOR=arm64"])
         core.extend(["-DUSE_VULKAN=OFF", "-DENABLE_PARALLEL_GS=OFF", "-DUSE_BACKTRACE=OFF"])
         optimize = "-O1"
     elif target == "windows-x86_64":
