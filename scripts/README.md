@@ -14,6 +14,8 @@ uv run --no-project --python 3.13 python scripts/build_pcee2.py --target windows
 
 Either command works on its own. Both Intel and Apple silicon build hosts target Apple silicon for macOS and x64 for Windows. The first build fetches the pinned game patches and libraries. Each build checks the architecture, exported functions and dependencies before writing the core and notices to `work/core-cache/<target>`.
 
+The Windows job also runs on Ubuntu 24.04 with CMake, Ninja, pkg-config, `g++-mingw-w64-x86-64-posix` and `binutils-mingw-w64-x86-64`. It uses the same Windows build command. Package the two archives on macOS so Xcode can check the Metal library and both binaries.
+
 ## Publish both builds
 
 Changes to the release scripts on the desktop branch build both targets without publishing. To start a build manually, run [Desktop cores](https://github.com/Jorl17/pcee2-libretro/actions/workflows/desktop.yml) on the desktop branch. Windows and macOS build in parallel. The packaging job verifies both builds against the same source revision and creates one artifact. Select **Publish** to attach the files to a release.

@@ -18,12 +18,16 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: ${{ matrix.runner }}
     name: Build ${{ matrix.target }}
     strategy:
       fail-fast: false
       matrix:
-        target: [macos-arm64, windows-x86_64]
+        include:
+          - target: macos-arm64
+            runner: macos-15-intel
+          - target: windows-x86_64
+            runner: ubuntu-24.04
     timeout-minutes: 120
     env:
       TARGET: ${{ matrix.target }}
@@ -34,14 +38,19 @@ jobs:
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
           enable-cache: false
-      - name: Install build tools
+      - name: Check Mac build tools
+        if: runner.os == 'macOS'
         run: |
           for tool in cmake ninja pkgconf; do
             command -v "$tool" || brew install "$tool"
           done
       - name: Install MinGW
         if: matrix.target == 'windows-x86_64'
-        run: brew install mingw-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build pkg-config \
+            g++-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64
+          x86_64-w64-mingw32-g++ -v
       - name: Check Metal tools
         if: matrix.target == 'macos-arm64'
         run: |
@@ -78,7 +87,6 @@ jobs:
           merge-multiple: true
       - name: Prepare pinned sources and verification tools
         run: |
-          brew install mingw-w64
           uv run --no-project --python 3.13 python scripts/pcee2_sources.py --fetch
       - name: Check both cores and collect sources
         id: package

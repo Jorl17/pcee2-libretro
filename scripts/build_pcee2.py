@@ -1,4 +1,4 @@
-"""Build this checkout on macOS and package the core with its notices.
+"""Build this checkout and package the core with its notices.
 
     uv run python scripts/build_pcee2.py --target macos-arm64
     uv run python scripts/build_pcee2.py --target windows-x86_64
@@ -93,7 +93,8 @@ def build_settings(target: str, prefix: Path) -> tuple[dict[str, str], list[str]
         optimize = "-O1"
     elif target == "windows-x86_64":
         env["PCEE2_DEPS"] = str(prefix)
-        env["PCEE2_SYSROOT"] = output("x86_64-w64-mingw32-gcc", "-print-sysroot")
+        # Debian installs the target headers in /usr/x86_64-w64-mingw32.
+        env["PCEE2_SYSROOT"] = "/usr" if sys.platform == "linux" else output("x86_64-w64-mingw32-gcc", "-print-sysroot")
         common.append(f"-DCMAKE_TOOLCHAIN_FILE={RECIPE / 'mingw.cmake'}")
         core.extend([
             "-DDISABLE_ADVANCE_SIMD=ON", "-DSHADERC_STATIC=ON",
@@ -151,11 +152,19 @@ def build(target: str, work: Path, jobs: int) -> Path:
 def verify_core(program: Path, target: str) -> None:
     """Check the target architecture, exports and system imports without loading the core."""
     if target == "windows-x86_64":
-        symbols = output("x86_64-w64-mingw32-objdump", "-p", program)
-        if "file format pei-x86-64" not in symbols:
+        if sys.platform == "darwin":
+            headers = output("xcrun", "llvm-objdump", "-p", program)
+            file_format = "coff-x86-64"
+        else:
+            headers = output("x86_64-w64-mingw32-objdump", "-p", program)
+            file_format = "pei-x86-64"
+        if f"file format {file_format}" not in headers:
             raise ValueError(f"{program} is not a Windows x64 DLL.")
         allowed = set((RECIPE / "windows-system-libraries.txt").read_text().splitlines())
-        names = re.findall(r"DLL Name:\s*(\S+)", symbols.lower(), re.IGNORECASE)
+        imports, _, symbols = headers.partition("Export Table")
+        names = re.findall(r"DLL Name:\s*(\S+)", imports.lower(), re.IGNORECASE)
+        if not names or not symbols:
+            raise ValueError(f"Missing PE import or export table in {program}.")
         extra = [name for name in names if name not in allowed and not name.startswith("api-ms-win-")]
     elif target == "macos-arm64":
         if output("lipo", "-archs", program) != "arm64":
@@ -245,8 +254,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
-    if sys.platform != "darwin":
-        parser.error("Build these cores on a Mac.")
+    if sys.platform != "darwin" and not (sys.platform == "linux" and args.target == "windows-x86_64"):
+        parser.error("Build on macOS, or use Linux with MinGW for Windows x64.")
     os.environ["GIT_TERMINAL_PROMPT"] = "0"
     work = args.work.resolve()
     target = args.target
